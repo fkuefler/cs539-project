@@ -22,7 +22,7 @@ _RAW_DATA_DIR = _PROJECT_ROOT / "data" / "raw"
 def evaluate_thresholds(
     checkpoint_path: _CHECKPOINT_PATH,
     split_name: str = "dev",
-    split_path: _SPLIT_PATH,
+    split_path: Path = _SPLIT_PATH,
     raw_dir: Path = _RAW_DATA_DIR,
     max_cases: int | None = None,
     thresholds: list[float] | None = None,
