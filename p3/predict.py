@@ -7,9 +7,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import json  
 
 from p3.model import UNet2D
-import json  
 
 _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 _P3_DIR = _PROJECT_ROOT / "p3"
