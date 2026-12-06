@@ -1,4 +1,4 @@
-"""P3: MRI slice dataset using P1 preprocessing and patient splits."""
+"""P3: dataset.py; MRI slice dataset using P1 preprocessing and patient splits."""
 
 from __future__ import annotations
 
@@ -11,16 +11,21 @@ from torch.utils.data import Dataset
 from p1.preprocess import load_case, prepare_scans
 from p1.splits import load_splits
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+_RAW_DATA_DIR = _PROJECT_ROOT / "data" / "raw"
+_SPLIT_PATH = _PROJECT_ROOT / "p1" / "splits.json"
+_CACHE_DIR = _PROJECT_ROOT / "p3" / "cache"
 
 class BrainTumorDataset(Dataset):
     """Loads T1c slices and binary ET masks from BraTS cases."""
 
     def __init__(
         self,
-        raw_dir="data/raw",
-        split_path="p1/splits.json",
+        raw_dir=_RAW_DATA_DIR,
+        split_path=_SPLIT_PATH,
         split_name="train",
-        cache_dir="p3/cache",
+        cache_dir=_CACHE_DIR,
         norm_method="zscore",
         min_brain_fraction=0.05,
         max_cases=None,

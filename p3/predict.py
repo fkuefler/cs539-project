@@ -1,5 +1,5 @@
 
-"""P3: Load trained model and predict enhancing tumor masks."""
+"""P3: predict.py; Load trained model and predict enhancing tumor masks."""
 
 from __future__ import annotations
 
@@ -9,44 +9,136 @@ import numpy as np
 import torch
 
 from p3.model import UNet2D
+import json  
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_P3_DIR = _PROJECT_ROOT / "p3"
+
+_CHECKPOINT_PATH = _P3_DIR / "checkpoints" / "best_unet.pth"
+_THRESHOLD_PATH = _P3_DIR / "checkpoints" / "selected_thresholds.json"
 
 def load_model(
-    checkpoint_path="p3/checkpoints/best_unet.pth",
+    checkpoint_path=_CHECKPOINT_PATH,
     device="cpu",
 ):
-    """Load a trained U-Net checkpoint for inference."""
+    """Load a trained U-Net checkpoint for inference. Selected from train.py """
+
+    checkpoint_path = Path(checkpoint_path)
+
+    # Check whether checkpoint exists.
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError(
+            f"Model checkpoint not found: {checkpoint_path}"
+        )
 
     device = torch.device(device)
 
-    checkpoint = torch.load(
-        Path(checkpoint_path),
-        map_location=device,
-        weights_only=True,
-    )
+    # Load checkpoint.
+    try:
+        checkpoint = torch.load(
+            checkpoint_path,
+            map_location=device,
+            weights_only=True,
+        )
+    except Exception as e:
+        raise RuntimeError(
+            f"Failed to load checkpoint: {checkpoint_path}"
+        ) from e
 
-    config = checkpoint.get(
-        "model_config",
-        {
-            "in_channels": 1,
-            "out_channels": 1,
-            "features": (32, 64, 128, 256),
-        },
-    )
+    # Validate checkpoint structure.
+    if not isinstance(checkpoint, dict):
+        raise ValueError("Invalid checkpoint format.")
 
-    model = UNet2D(**config).to(device)
+    if "model_state_dict" not in checkpoint:
+        raise KeyError(
+            "Checkpoint is missing 'model_state_dict'."
+        )
 
-    model.load_state_dict(checkpoint["model_state_dict"])
+    # Load model configuration.
+    default_config = {
+        "in_channels": 1,
+        "out_channels": 1,
+        "features": (32, 64, 128, 256),
+    }
 
+    config = checkpoint.get("model_config", default_config)
+
+    if not isinstance(config, dict):
+        raise ValueError("Invalid model configuration.")
+
+    # Validate configuration.
+    required_config = {
+        "in_channels",
+        "out_channels",
+        "features",
+    }
+
+    if not required_config.issubset(config):
+        raise ValueError(
+            "Model configuration is missing required parameters."
+        )
+
+    if not isinstance(config["features"], (list, tuple)):
+        raise ValueError("'features' must be a list or tuple.")
+
+    if not config["features"]:
+        raise ValueError("'features' cannot be empty.")
+
+    # Initialize model and load trained weights.
+    try:
+        model = UNet2D(**config).to(device)
+        model.load_state_dict(checkpoint["model_state_dict"])
+    except Exception as e:
+        raise RuntimeError(
+            "Failed to initialize model or load checkpoint weights. "
+            "Check architecture compatibility."
+        ) from e
+
+    # Set inference mode.
     model.eval()
 
-    # Inference only: do not update model weights.
     for parameter in model.parameters():
         parameter.requires_grad = False
 
     return model
 
 
+def load_selected_threshold(
+    path=_THRESHOLD_PATH,
+):
+    """Returns the selected threshold from select_threshold.py """ 
+    path = Path(path)
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Selected threshold file not found: {path}"
+        )
+
+    try:
+        with open(path, "r") as f:
+            data = json.load(f)
+    except json.JSONDecodeError as e:
+        raise ValueError(
+            f"Invalid JSON in threshold file: {path}"
+        ) from e
+
+    if "threshold" not in data:
+        raise KeyError(
+            f"'threshold' key missing from: {path}"
+        )
+
+    threshold = data["threshold"]
+
+    if not isinstance(threshold, (int, float)):
+        raise ValueError("Threshold must be a numeric value.")
+
+    if not 0.0 <= threshold <= 1.0:
+        raise ValueError(
+            f"Threshold must be between 0 and 1, got {threshold}."
+        )
+
+    return float(threshold)
+ 
 @torch.no_grad()
 def predict_probability(
     model,

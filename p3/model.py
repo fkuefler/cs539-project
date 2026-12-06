@@ -1,5 +1,5 @@
 
-"""P3: 2D U-Net for enhancing tumor segmentation."""
+"""P3: model.py; 2D U-Net for enhancing tumor segmentation."""
 
 import torch
 import torch.nn as nn

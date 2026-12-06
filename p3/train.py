@@ -1,5 +1,5 @@
 
-"""P3: Train enhancing tumor segmentation U-Net with weighted BCE + Dice."""
+"""P3: train.py; Train enhancing tumor segmentation U-Net with weighted BCE + Dice."""
 
 from __future__ import annotations
 
@@ -13,6 +13,13 @@ from torch.utils.data import DataLoader
 from p3.dataset import BrainTumorDataset
 from p3.model import UNet2D
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_P3_DIR = _PROJECT_ROOT / "p3"
+
+_RAW_DATA_DIR = _PROJECT_ROOT / "data" / "raw"
+_SPLIT_PATH = _PROJECT_ROOT / "p1" / "splits.json"
+_CACHE_DIR = _P3_DIR / "cache"
+_CHECKPOINT_PATH = _P3_DIR / "checkpoints" / "best_unet.pth"
 
 def dice_loss(logits, targets, smooth=1.0):
     """Soft Dice loss for binary segmentation."""
@@ -131,10 +138,10 @@ def calculate_pos_weight(dataset, max_pos_weight=20.0):
 
 
 def train_model(
-    raw_dir="data/raw",
-    split_path="p1/splits.json",
-    cache_dir="p3/cache",
-    checkpoint_path="p3/checkpoints/best_unet.pth",
+    raw_dir=_RAW_DATA_DIR,
+    split_path=_SPLIT_PATH,
+    cache_dir=_CACHE_DIR,
+    checkpoint_path=_CHECKPOINT_PATH,
     epochs=30,
     batch_size=4,
     learning_rate=1e-4,
@@ -144,6 +151,11 @@ def train_model(
     device=None,
 ):
     """Train U-Net on real T1c images and enhancing tumor masks."""
+
+    raw_dir = Path(raw_dir)
+    split_path = Path(split_path)
+    cache_dir = Path(cache_dir)
+    checkpoint_path = Path(checkpoint_path)
 
     device = device or (
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -195,7 +207,6 @@ def train_model(
         lr=learning_rate,
     )
 
-    checkpoint_path = Path(checkpoint_path)
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
 
     best_dice = -1.0
@@ -288,12 +299,12 @@ def main():
         description="Train P3 tumor segmentation model."
     )
 
-    parser.add_argument("--raw-dir", default="data/raw")
-    parser.add_argument("--splits", default="p1/splits.json")
-    parser.add_argument("--cache-dir", default="p3/cache")
+    parser.add_argument("--raw-dir", default=_RAW_DATA_DIR)
+    parser.add_argument("--splits", default=_SPLIT_PATH)
+    parser.add_argument("--cache-dir", default=_CACHE_DIR)
     parser.add_argument(
         "--checkpoint",
-        default="p3/checkpoints/best_unet.pth",
+        default=_CHECKPOINT_PATH,
     )
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=4)

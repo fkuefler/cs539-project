@@ -1,5 +1,5 @@
 
-"""P3: Final segmentation evaluation using the frozen development threshold."""
+"""P3: evaluate.py; Final segmentation evaluation using the frozen development threshold."""
 
 from __future__ import annotations
 
@@ -15,35 +15,25 @@ from p1.metrics import compute_dice
 from p3.dataset import BrainTumorDataset
 from p3.model import UNet2D
 
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+_P3_DIR = _PROJECT_ROOT / "p3"
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Evaluate P3 on the held-out evaluation split."
-    )
+_CHECKPOINT_PATH = _P3_DIR / "checkpoints" / "best_unet.pth"
+_THRESHOLD_PATH = _P3_DIR / "checkpoints" / "selected_threshold.json"
+_RESULTS_PATH = _P3_DIR / "results" / "eval_results.json"
 
-    parser.add_argument(
-        "--checkpoint",
-        default="p3/checkpoints/best_unet.pth",
-    )
+def evaluate_model(
+    checkpoint_path=_CHECKPOINT_PATH,
+    threshold_path=_THRESHOLD_PATH,
+    output_path=_RESULTS_PATH,
+    batch_size= 16,
+):
+    """Run final segmentation evaluation using the frozen development threshold."""
 
-    parser.add_argument(
-        "--threshold-file",
-        default="p3/checkpoints/selected_threshold.json",
-    )
-
-    parser.add_argument(
-        "--output",
-        default="p3/results/eval_results.json",
-    )
-
-    parser.add_argument(
-        "--batch-size",
-        type=int,
-        default=16,
-    )
-
-    args = parser.parse_args()
-
+    threshold_path = Path(threshold_path)
+    checkpoint_path = Path(checkpoint_path)
+    output_path = Path(output_path)
+    
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
@@ -51,7 +41,7 @@ def main():
     print(f"Device: {device}")
 
     # Load frozen threshold selected using development data.
-    threshold_path = Path(args.threshold_file)
+    
 
     if not threshold_path.exists():
         raise FileNotFoundError(
@@ -78,15 +68,20 @@ def main():
 
     loader = DataLoader(
         dataset,
-        batch_size=args.batch_size,
+        batch_size=batch_size,
         shuffle=False,
     )
 
     # Load trained model.
     model = UNet2D().to(device)
+    
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(
+            f"Checkpoint file not found: {checkpoint_path}"
+        )
 
     checkpoint = torch.load(
-        args.checkpoint,
+        checkpoint_path,
         map_location=device,
         weights_only=True,
     )
@@ -168,13 +163,11 @@ def main():
         "predicted_tumor_pixels": predicted_pixels,
         "actual_tumor_pixels": actual_pixels,
         "intersection": intersection,
-        "checkpoint": args.checkpoint,
-        "threshold_file": args.threshold_file,
+        "checkpoint": str(checkpoint_path),
+        "threshold_file": str(threshold_path),
     }
 
     # Save final evaluation results.
-    output_path = Path(args.output)
-
     output_path.parent.mkdir(
         parents=True,
         exist_ok=True,
@@ -197,6 +190,41 @@ def main():
     print("=" * 55)
 
     print(f"\nResults saved to: {output_path}")
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Evaluate P3 on the held-out evaluation split."
+    )
+
+    parser.add_argument(
+        "--checkpoint",
+        default=_CHECKPOINT_PATH,
+    )
+
+    parser.add_argument(
+        "--threshold-file",
+        default=_THRESHOLD_PATH,
+    )
+
+    parser.add_argument(
+        "--output",
+        default=_RESULTS_PATH,
+    )
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=16,
+    )
+
+    args = parser.parse_args()
+
+    evaluate_model(
+        checkpoint_path=args.checkpoint,
+        threshold_path=args.threshold_file,
+        output_path=args.output,
+        batch_size=args.batch_size,
+    )
 
 
 if __name__ == "__main__":
