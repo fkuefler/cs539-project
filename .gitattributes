@@ -1,0 +1,2 @@
+# auto force Unix style endings instead of windows.
+* text=auto eol=lf
