@@ -1,0 +1,14 @@
+{
+  "split": "eval",
+  "num_cases": 15,
+  "num_slices": 1844,
+  "threshold": 0.5,
+  "dice": 0.8297010504279189,
+  "precision": 0.7628274012156808,
+  "recall": 0.909426372458576,
+  "predicted_tumor_pixels": 365721,
+  "actual_tumor_pixels": 306767,
+  "intersection": 278982,
+  "checkpoint": "/content/cs539-project/p3/checkpoints/best_unet.pth",
+  "threshold_file": "/content/cs539-project/p3/checkpoints/selected_threshold.json"
+}

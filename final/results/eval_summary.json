@@ -1,0 +1,261 @@
+{
+  "split": "eval",
+  "num_cases": 15,
+  "frozen_threshold": 0.5,
+  "baseline_ssim_mean": 0.8793352615979334,
+  "baseline_ssim_std": 0.0310241392379836,
+  "synth_ssim_mean": 0.8862845408209707,
+  "synth_ssim_std": 0.02674401480063957,
+  "baseline_psnr_mean": 23.868256182080653,
+  "baseline_psnr_std": 2.19901028232904,
+  "synth_psnr_mean": 25.424208221007124,
+  "synth_psnr_std": 1.3201356197568357,
+  "mean_dice_baseline_t1n": 0.07599029229506073,
+  "mean_dice_synth_t1c": 0.04523148721206368,
+  "mean_dice_real_t1c": 0.8170886195285724,
+  "global_dice_baseline_t1n": 0.16003006791747632,
+  "global_dice_synth_t1c": 0.12159621311138531,
+  "global_dice_real_t1c": 0.8297010504279189,
+  "per_case": [
+    {
+      "case_id": "BraTS-GLI-00005-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8817113562935432,
+        "psnr": 23.212824919615134,
+        "num_slices": 116
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8975400898157551,
+        "psnr": 25.55534286595385,
+        "num_slices": 116
+      },
+      "dice_baseline_t1n": 4.18742933695459e-11,
+      "dice_synth_t1c": 4.192169028079476e-11,
+      "dice_real_t1c": 0.8303935435595642
+    },
+    {
+      "case_id": "BraTS-GLI-00006-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8806477051416646,
+        "psnr": 23.62858524980857,
+        "num_slices": 125
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8941095210674279,
+        "psnr": 25.482152864343174,
+        "num_slices": 125
+      },
+      "dice_baseline_t1n": 3.781004234581783e-11,
+      "dice_synth_t1c": 3.781004234581783e-11,
+      "dice_real_t1c": 0.9307960433362074
+    },
+    {
+      "case_id": "BraTS-GLI-00017-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8525473286490917,
+        "psnr": 22.223519146595315,
+        "num_slices": 122
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8562409459863392,
+        "psnr": 24.281248493382904,
+        "num_slices": 122
+      },
+      "dice_baseline_t1n": 5.790387952640192e-10,
+      "dice_synth_t1c": 5.790387952640192e-10,
+      "dice_real_t1c": 0.5470278406519836
+    },
+    {
+      "case_id": "BraTS-GLI-00019-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.868688319649717,
+        "psnr": 23.046592341987648,
+        "num_slices": 128
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8839435614254043,
+        "psnr": 25.13918415250129,
+        "num_slices": 128
+      },
+      "dice_baseline_t1n": 9.638554215938452e-11,
+      "dice_synth_t1c": 9.638554215938452e-11,
+      "dice_real_t1c": 0.831524793574358
+    },
+    {
+      "case_id": "BraTS-GLI-00020-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8700491382760925,
+        "psnr": 22.663601908939107,
+        "num_slices": 120
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8874534156052252,
+        "psnr": 25.120212779293627,
+        "num_slices": 120
+      },
+      "dice_baseline_t1n": 4.899799107996482e-11,
+      "dice_synth_t1c": 4.899799107996482e-11,
+      "dice_real_t1c": 0.7909985494219038
+    },
+    {
+      "case_id": "BraTS-GLI-00024-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8631562564768451,
+        "psnr": 22.671085078305687,
+        "num_slices": 128
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8777624030252758,
+        "psnr": 24.946579248095972,
+        "num_slices": 128
+      },
+      "dice_baseline_t1n": 1.679825297886809e-10,
+      "dice_synth_t1c": 1.7605633799717317e-10,
+      "dice_real_t1c": 0.8669228082547221
+    },
+    {
+      "case_id": "BraTS-GLI-00044-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8921998070149117,
+        "psnr": 23.733900883300958,
+        "num_slices": 126
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.9024209845955534,
+        "psnr": 25.921231534803916,
+        "num_slices": 126
+      },
+      "dice_baseline_t1n": 2.0682523263561007e-10,
+      "dice_synth_t1c": 2.0682523263561007e-10,
+      "dice_real_t1c": 0.9262691377995297
+    },
+    {
+      "case_id": "BraTS-GLI-00048-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8537418917893288,
+        "psnr": 21.814203695574896,
+        "num_slices": 121
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.855564451665912,
+        "psnr": 24.112776489297595,
+        "num_slices": 121
+      },
+      "dice_baseline_t1n": 7.032348804006163e-11,
+      "dice_synth_t1c": 7.047713016629239e-11,
+      "dice_real_t1c": 0.9231214500226793
+    },
+    {
+      "case_id": "BraTS-GLI-00053-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8253403711032049,
+        "psnr": 22.317429921444795,
+        "num_slices": 127
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8246214622310405,
+        "psnr": 23.572703478685384,
+        "num_slices": 127
+      },
+      "dice_baseline_t1n": 3.5718112653651526e-11,
+      "dice_synth_t1c": 3.5718112653651526e-11,
+      "dice_real_t1c": 0.8326014590298073
+    },
+    {
+      "case_id": "BraTS-GLI-00084-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8700052162388694,
+        "psnr": 22.52896949382935,
+        "num_slices": 108
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8895820194915602,
+        "psnr": 24.852983417223427,
+        "num_slices": 108
+      },
+      "dice_baseline_t1n": 0.10441533943676612,
+      "dice_synth_t1c": 3.8420162900014594e-11,
+      "dice_real_t1c": 0.8443049711175326
+    },
+    {
+      "case_id": "BraTS-GLI-00103-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.8479295499739238,
+        "psnr": 21.978938705217452,
+        "num_slices": 127
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.8616803209901336,
+        "psnr": 23.87333298668469,
+        "num_slices": 127
+      },
+      "dice_baseline_t1n": 0.294040073199726,
+      "dice_synth_t1c": 5.163155720509956e-11,
+      "dice_real_t1c": 0.7938788393349032
+    },
+    {
+      "case_id": "BraTS-GLI-00109-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.905933500731361,
+        "psnr": 24.50324174677677,
+        "num_slices": 127
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.915081064171333,
+        "psnr": 25.401073791833717,
+        "num_slices": 127
+      },
+      "dice_baseline_t1n": 0.15571005014028677,
+      "dice_synth_t1c": 0.1310293529134846,
+      "dice_real_t1c": 0.7273430165204798
+    },
+    {
+      "case_id": "BraTS-GLI-00116-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.9055770646815906,
+        "psnr": 27.236830595448417,
+        "num_slices": 130
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.904151889308137,
+        "psnr": 27.4331491007754,
+        "num_slices": 130
+      },
+      "dice_baseline_t1n": 0.5841328105505391,
+      "dice_synth_t1c": 0.5474429537961897,
+      "dice_real_t1c": 0.7599204728076919
+    },
+    {
+      "case_id": "BraTS-GLI-00122-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.9530878442789059,
+        "psnr": 29.635883805302797,
+        "num_slices": 124
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.9327346000774559,
+        "psnr": 28.392551524508796,
+        "num_slices": 124
+      },
+      "dice_baseline_t1n": 6.803183889597714e-11,
+      "dice_synth_t1c": 6.803183889597714e-11,
+      "dice_real_t1c": 0.7285973580788394
+    },
+    {
+      "case_id": "BraTS-GLI-00132-000",
+      "baseline_vs_real_t1c": {
+        "ssim": 0.9194135736699501,
+        "psnr": 26.82823523906299,
+        "num_slices": 115
+      },
+      "synth_vs_real_t1c": {
+        "ssim": 0.9113813828580094,
+        "psnr": 27.278600587723137,
+        "num_slices": 115
+      },
+      "dice_baseline_t1n": 0.0015561097456048656,
+      "dice_synth_t1c": 1.9966456352927752e-11,
+      "dice_real_t1c": 0.9226290094183794
+    }
+  ]
+}

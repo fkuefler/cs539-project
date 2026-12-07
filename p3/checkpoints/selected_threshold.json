@@ -1,0 +1,8 @@
+{
+  "threshold": 0.5,
+  "development_dice": 0.7597819326551335,
+  "split": "dev",
+  "checkpoint": "/content/cs539-project/p3/checkpoints/best_unet.pth",
+  "checkpoint_epoch": 16,
+  "frozen": true
+}

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+os.environ["MPLBACKEND"] = "Agg"
 
 import matplotlib
 matplotlib.use("Agg")
