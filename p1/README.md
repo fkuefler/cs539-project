@@ -1,6 +1,6 @@
 # P1 — Data Access, Preprocessing, Splits & Baseline
 
-Owner: Francis Kuefler (`fkuefler`)
+Owner: `[P1]` (`fkuefler`)
 
 - `download_brats.py`: Downloads complete BraTS-GLI 2023 cases (`t1n`, `t1c`, `seg`) from `MedOtter/brats2023-gli-dataset`, enforcing one case per unique patient.
 - `preprocess.py`: Verifies shape/affine alignment and segmentation labels (`label == 3` for enhancing tumor in BraTS 2023), normalizes foreground intensities to `[0, 1]`, and extracts 2D axial slices.

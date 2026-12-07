@@ -15,7 +15,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parents[1]
 _P3_DIR = _PROJECT_ROOT / "p3"
 
 _CHECKPOINT_PATH = _P3_DIR / "checkpoints" / "best_unet.pth"
-_THRESHOLD_PATH = _P3_DIR / "checkpoints" / "selected_thresholds.json"
+_THRESHOLD_PATH = _P3_DIR / "checkpoints" / "selected_threshold.json"
 
 def load_model(
     checkpoint_path=_CHECKPOINT_PATH,
