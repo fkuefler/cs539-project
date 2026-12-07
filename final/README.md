@@ -1,15 +1,23 @@
 # Final Deliverable — Synthetic Contrast Brain MRI & Tumor Segmentation
 
-## Contents
-- `train_colab.ipynb`: Self-contained Google Colab GPU notebook reproducing data download, P3 tumor segmentation training + `dev` threshold selection, and P4 controlled `eval` comparison using P2's trained checkpoint (`p2/residual_70patients_best.pt`).
-- `results/eval_summary.json`: Controlled `eval`-split metrics (populated by `p4.evaluate_split` / Colab run).
-- `figures/`:
-  - `metrics_comparison_eval.png` — SSIM, PSNR, and Global Dice comparison bar charts.
-  - `best_examples_eval.png` — Best qualitative examples (`Baseline T1n`, `Synthetic T1c`, `Real T1c`, `Ground Truth`).
-  - `failure_examples_eval.png` — Honest failure cases (missing contrast / blurred boundaries / missed tumor).
+## Controlled Final Results (`eval` Split, `n = 15` Held-Out Patients)
 
-## Controlled Comparison Protocol
-- **Dataset:** 100 unique BraTS-GLI 2023 patients (`p1/splits.json`: `70 train / 15 dev / 15 eval`, zero patient overlap).
-- **Preprocessing:** Foreground z-score clipped to `[-3, 3]` and scaled to `[0, 1]`; enhancing tumor binary mask = `(seg == 3)`.
-- **P2 Synthesis (`p2/residual_70patients_best.pt`):** Held-out `eval` (`n=15`): **SSIM 0.8793 → 0.8863**, **PSNR 23.87 → 25.42 dB**.
-- **Controlled variable:** Only the input image to the **frozen** P3 Tumor U-Net changes (`Baseline T1n` vs. `Synthetic T1c` vs. `Real T1c`). Patients, preprocessing, P3 weights, and the `dev`-selected threshold stay identical.
+All three inputs were evaluated using the exact same patients, foreground z-score preprocessing (`[-3, 3] → [0, 1]`), frozen P3 Tumor U-Net weights, and `dev`-selected threshold (`0.50`):
+
+| Input to Frozen P3 Model | SSIM vs. Real `T1c` ↑ | PSNR (dB) ↑ | Global Tumor Dice ↑ | Mean Patient Dice ↑ |
+| :--- | :---: | :---: | :---: | :---: |
+| **Baseline (`T1n`)** | `0.879 ± 0.031` | `23.87 ± 2.20` | `0.160` | `0.076` |
+| **Synthetic `T1c` (P2)** | **`0.886 ± 0.027`** | **`25.42 ± 1.32`** | `0.122` | `0.045` |
+| **Real `T1c` (Upper Bound)** | `1.000` | `∞` | **`0.830`** | **`0.817`** |
+
+### Key Finding
+- **P3 Tumor U-Net (Upper Bound)** reaches **0.830 Global Dice** (`Precision 0.763`, `Recall 0.909`) on real `T1c`, confirming the downstream evaluator is strong.
+- **P2 Residual Synthesis** improves whole-image similarity (**+0.007 SSIM**, **+1.56 dB PSNR**) and cuts cross-patient PSNR variance nearly in half (`±2.20 → ±1.32 dB`).
+- **Downstream Tumor Dice does not improve** (`0.160 → 0.122`): because L1 loss optimizes average error across 99% normal brain tissue and `T1n` alone lacks physiological contrast cues, the synthesis model smooths tissue intensities rather than generating bright enhancing tumor rims. This demonstrates why task-based evaluation (Dice) is essential alongside whole-image metrics (SSIM/PSNR).
+
+## Contents
+- [train_colab.ipynb](train_colab.ipynb): Self-contained Colab GPU notebook reproducing data download, P3 training + `dev` threshold selection, and P4 controlled `eval` comparison using `p2/residual_70patients_best.pt`.
+- [results/eval_summary.json](results/eval_summary.json): Full per-patient and aggregate metrics across all 15 held-out `eval` patients.
+- [figures/metrics_comparison_eval.png](figures/metrics_comparison_eval.png): SSIM, PSNR, and Global Dice comparison bar charts.
+- [figures/best_examples_eval.png](figures/best_examples_eval.png): Top qualitative examples (`Baseline T1n`, `Synthetic T1c`, `Real T1c`, `Ground Truth`).
+- [figures/failure_examples_eval.png](figures/failure_examples_eval.png): Failure analysis showing missed enhancing tumor rims and smoothing.
