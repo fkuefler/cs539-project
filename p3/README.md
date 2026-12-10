@@ -15,24 +15,38 @@ Development aids
 - `evaluate_thresholds.py`: Evaluates pixel Dice scores across multiple probability thresholds to compare segmentation performance. 
 
 #### data download example (P1 - to be done before training or loading):
+```
 python -m p1.download_brats --output-dir data/raw --num-cases 100
+```
 
 ## Model training:
 #### model training
+```
 python -m p3.train --epochs 30 --batch-size 16
+```
 
 #### select threshold
-python -m p3.selected_threshold
+```
+python -m p3.helper_evals.select_threshold
+```
 
 #### evaluation
+```
 python -m p3.evaluate
-
-#### selecting a threshold
-python -m p3.helper_evals.select_threshold
-
+```
 ## Note: loading model
+```
 see predict.py
+```
 
-## Other
+## Other evaluation script runs.
+```
 python -m p3.helper_evals.inspect_dataset
 python -m p3.helper_evals.evaluate_thresholds
+```
+
+## Google Colab run:
+download P3_Full_Test.ipynb
+Add the file to colab and begin running.
+
+if you have a pretrained .pth file, add it to a checkpoints folder under p3 after downloading from git and forgo the training cell.
