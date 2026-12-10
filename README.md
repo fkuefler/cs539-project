@@ -23,7 +23,7 @@ uv sync
 uv run python -m p1.download_brats --output-dir data/raw --num-cases 100
 
 # 2. Train P3 Tumor U-Net on real T1c + lock threshold on dev (GPU recommended — see final/train_colab.ipynb)
-uv run python -m p3.train --epochs 20 --batch-size 16 --lr 1e-4
+uv run python -m p3.train --epochs 30 --batch-size 16 --lr 1e-4
 uv run python -m p3.helper_evals.select_threshold
 uv run python -m p3.evaluate
 
