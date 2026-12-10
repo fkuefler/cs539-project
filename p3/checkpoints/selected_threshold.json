@@ -1,8 +1,10 @@
 {
-  "threshold": 0.5,
-  "development_dice": 0.7597819326551335,
+  "threshold": 0.91,
+  "development_dice": 0.7662805904403693,
+  "coarse_threshold": 0.9,
+  "coarse_dice": 0.7662773389300293,
   "split": "dev",
   "checkpoint": "/content/cs539-project/p3/checkpoints/best_unet.pth",
-  "checkpoint_epoch": 16,
+  "checkpoint_epoch": 28,
   "frozen": true
 }
