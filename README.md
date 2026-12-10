@@ -30,3 +30,13 @@ uv run python -m p3.evaluate
 # 3. Run P4 controlled comparison on held-out eval split (uses P2's p2/residual_70patients_best.pt + frozen P3)
 uv run python -m p4.evaluate_split --split-name eval --out-json final/results/eval_summary.json --out-fig-dir final/figures
 ```
+
+## Citations
+
+Gowtham Murugesan, Fang F. Yu, Michael Achilleos, John DeBevits, Sahil Nalawade, Chandan Ganesh, Ben Wagner, Ananth J Madhuranthakam and Joseph A. Maldjian; Synthesizing Contrast-Enhanced MR Images from Noncontrast MR Images Using Deep Learning; 2024; https://doi.org/10.3174/ajnr.A8107
+Moritz Piening, Fabian Altekrüger, Gabriele Steidl, Elke Hattingen, Eike Steidl; Conditional Generative Models for Contrast-Enhanced Synthesis of T1w and T1 Maps in Brain MRI; 2024;  https://arxiv.org/abs/2410.08894
+Moritz Piening; Conditional Generative Models for Contrast-Enhanced Synthesis of T1w and T1 Maps in Brain MRI; Last updated 2025; https://github.com/MoePien/NeuralContrastEnhancement
+Olaf Ronneberger, Philipp Fischer, Thomas Brox; U-Net: Convolutional Networks for Biomedical Image Segmentation; 2015; https://arxiv.org/abs/1505.04597
+MedOtter / BraTS Organizers; brats2023-gli-dataset; 2023; https://huggingface.co/datasets/MedOtter/brats2023-gli-dataset
+BraTS Organizers; Brain Tumor Segmentation Challenge 2023; 2023; https://www.synapse.org/Synapse:syn51514132
+
